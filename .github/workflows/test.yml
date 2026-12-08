@@ -33,4 +33,7 @@ jobs:
 
       - if: steps.changes.outputs.src == 'true'
         name: Test
+        # HCSEC-2026-64 の調査が終わるまで、未指定時に最新版を取得する挙動を避けて 12/5 より前に公開された版を使う
+        env:
+          TF_ACC_TERRAFORM_VERSION: '1.9.8'
         run: make testacc
