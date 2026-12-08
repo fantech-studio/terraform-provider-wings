@@ -9,6 +9,9 @@ updates:
       dependencies:
         patterns:
           - "*"
+    # HCSEC-2026-64（HashiCorp CI 侵害）の調査が終わるまで hashicorp/* の更新を止める。HashiCorp の続報で署名用認証情報の対応完了を確認できたら削除する
+    ignore:
+      - dependency-name: "github.com/hashicorp/*"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
